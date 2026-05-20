@@ -292,17 +292,96 @@
 
     .mobile-panel {
       position: fixed;
-      inset: var(--nav-h) 14px auto;
+      top: calc(var(--nav-h) + 12px);
+      right: 12px;
+      bottom: 12px;
       z-index: 1200;
-      display: none;
-      padding: 1rem;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: color-mix(in srgb, var(--bg) 95%, transparent);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      width: min(440px, calc(100vw - 24px));
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(111, 53, 255, .18);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 16% 0%, rgba(111, 53, 255, .16), transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(40, 184, 255, .12), transparent 34%),
+        color-mix(in srgb, var(--bg) 96%, transparent);
+      box-shadow: 0 34px 100px rgba(7, 26, 54, .24);
+      backdrop-filter: blur(24px) saturate(150%);
+      transform: translateX(calc(100% + 24px)) scale(.98);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform .36s cubic-bezier(.2, .8, .2, 1), opacity .25s ease, visibility .25s ease;
     }
-    .mobile-panel.open { display: block; }
+    .mobile-panel.open {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mobile-head {
+      padding: 1rem 1rem .85rem;
+      color: #fff;
+      background:
+        radial-gradient(circle at 16% 20%, rgba(255,255,255,.22), transparent 30%),
+        linear-gradient(135deg, var(--ink), var(--purple) 72%, #4c6fff);
+    }
+    .mobile-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+    }
+    .mobile-head b { display: block; font-size: .9rem; line-height: 1.25; }
+    .mobile-head span { display: block; margin-top: .2rem; color: rgba(255,255,255,.72); font-size: .72rem; }
+    .mobile-close {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .mobile-search {
+      position: relative;
+      margin-top: .9rem;
+    }
+    .mobile-search i {
+      position: absolute;
+      left: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,.72);
+    }
+    .mobile-search input {
+      height: 46px;
+      padding-left: 2.45rem;
+      color: #fff;
+      border-color: rgba(255,255,255,.18);
+      background: rgba(255,255,255,.12);
+    }
+    .mobile-search input::placeholder { color: rgba(255,255,255,.64); }
+    .mobile-cta {
+      margin: 1rem;
+      padding: 1rem;
+      border-radius: 22px;
+      color: var(--ink);
+      background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(243,237,255,.94));
+      border: 1px solid rgba(111,53,255,.16);
+      box-shadow: 0 18px 42px rgba(7,26,54,.08);
+    }
+    .mobile-cta b { display: block; font-family: var(--display); font-size: 1.35rem; line-height: 1; }
+    .mobile-cta span { display: block; margin: .35rem 0 .9rem; color: rgba(7,26,54,.68); font-size: .78rem; line-height: 1.45; }
+    .mobile-cta .btn { justify-content: center; margin-bottom: 0; }
+    .mobile-menu-scroll {
+      overflow-y: auto;
+      padding: 0 1rem 1rem;
+    }
     .mobile-panel a {
       display: flex;
       align-items: center;
@@ -453,18 +532,46 @@
     .mega-item span { display: block; margin-top: .18rem; font-size: .75rem; line-height: 1.35; color: var(--muted); }
 
     .mobile-group {
-      border-bottom: 1px solid var(--line);
+      margin-bottom: .7rem;
+      border: 1px solid rgba(111, 53, 255, .12);
+      border-radius: 20px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
     }
     .mobile-group summary {
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: .95rem 1rem;
-      border-radius: 16px;
+      gap: .8rem;
+      padding: .98rem 1rem;
       color: var(--ink);
       font-weight: 900;
       cursor: pointer;
+    }
+    .mobile-summary-text {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-width: 0;
+    }
+    .mobile-summary-text i {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple), #4c6fff);
+    }
+    .mobile-summary-text small {
+      display: block;
+      margin-top: .12rem;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 800;
+      line-height: 1.25;
     }
     .mobile-group summary::-webkit-details-marker { display: none; }
     .mobile-group summary::after {
@@ -478,13 +585,13 @@
     .mobile-sub {
       display: grid;
       gap: .25rem;
-      padding: 0 .5rem .8rem 1rem;
+      padding: 0 .65rem .75rem;
     }
     .mobile-sub a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: .68rem .8rem;
+      padding: .74rem .82rem;
       border-radius: 14px;
       color: var(--muted);
       font-size: .9rem;
@@ -494,17 +601,16 @@
     .hero {
       position: relative;
       min-height: calc(100svh - var(--nav-h));
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      padding: 0 0 clamp(70px, 8vw, 120px);
+      display: grid;
+      align-items: end;
+      padding: clamp(90px, 13vh, 150px) 0 clamp(70px, 9vh, 118px);
       overflow: hidden;
+      isolation: isolate;
     }
     .hero-photo {
-      position: relative;
-      width: 100%;
-      height: clamp(520px, 72vh, 900px);
-      min-height: 520px;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
       overflow: hidden;
       background:
         radial-gradient(circle at 12% 16%, rgba(111, 53, 255, .12), transparent 26vw),
@@ -514,32 +620,58 @@
     .hero-photo img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center top;
-      filter: none;
+      filter: saturate(1.04) contrast(1.03);
+      transform: scale(1.015);
+    }
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(7,26,54,.76) 0%, rgba(7,26,54,.42) 34%, rgba(7,26,54,.1) 68%, rgba(7,26,54,.22) 100%),
+        radial-gradient(circle at 18% 28%, rgba(111,53,255,.34), transparent 34%),
+        radial-gradient(circle at 86% 18%, rgba(40,184,255,.18), transparent 28%);
     }
     .hero-photo::after {
       content: "";
       position: absolute;
-      inset: auto 0 0;
-      height: 32%;
+      inset: 0;
+      z-index: 2;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(255,255,255,0), color-mix(in srgb, var(--bg) 94%, transparent) 82%, var(--bg));
+      background:
+        linear-gradient(180deg, rgba(7,26,54,.18) 0%, rgba(7,26,54,0) 32%, rgba(7,26,54,.35) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0) 72%, var(--bg) 100%);
     }
     .hero-grid {
-      display: block;
-      margin-top: -88px;
+      display: flex;
+      align-items: end;
+      min-height: calc(100svh - var(--nav-h) - 160px);
       position: relative;
       z-index: 2;
     }
     .hero-copy {
-      width: min(100%, 1080px);
+      width: min(100%, 760px);
       padding: clamp(1.5rem, 4vw, 3.3rem);
-      border: 1px solid rgba(111, 53, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .26);
       border-radius: 34px;
-      background: color-mix(in srgb, var(--bg) 94%, transparent);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,255,255,.76)),
+        radial-gradient(circle at 20% 0%, rgba(111,53,255,.14), transparent 34%);
+      box-shadow: 0 34px 100px rgba(7, 26, 54, .24);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+    .hero-copy::before {
+      content: "";
+      display: block;
+      width: 74px;
+      height: 4px;
+      margin-bottom: 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple), var(--aqua));
     }
     .hero h1 {
       margin: 1rem 0 1.25rem;
@@ -1349,8 +1481,8 @@
       .brand { min-width: 0; }
       .hero-grid, .split, .admissions-grid, .contact-grid, .news-grid { grid-template-columns: 1fr; }
       .campus-art { min-height: 500px; }
-      .hero-photo { height: clamp(420px, 62vw, 660px); min-height: 420px; }
-      .hero-grid { margin-top: -58px; }
+      .hero { min-height: 720px; padding: 7rem 0 4rem; }
+      .hero-grid { min-height: auto; }
       .trust-grid { grid-template-columns: repeat(3, 1fr); }
       .trust-item:nth-child(3) { border-right: 0; }
       .feature-grid, .program-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1365,10 +1497,9 @@
       .brand-logo { width: 128px; }
       .nav-actions .btn { display: none; }
       .hero-meta, .trust-grid, .feature-grid, .program-grid, .field-grid, .modal-facts, .modal-list, .news-list, .footer-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 0; }
-      .hero-photo { height: clamp(330px, 78vw, 470px); min-height: 330px; }
-      .hero-grid { margin-top: -34px; }
-      .hero-copy { border-radius: 24px; padding: 1.35rem; }
+      .hero { min-height: 760px; padding: 5.6rem 0 3.4rem; }
+      .hero-photo img { object-position: center top; }
+      .hero-copy { border-radius: 24px; padding: 1.35rem; background: rgba(255,255,255,.9); }
       .hero h1 { font-size: clamp(3.1rem, 17vw, 5.8rem); }
       .campus-art { min-height: 420px; border-radius: 30px; }
       .float-chip { display: none; }
@@ -1415,57 +1546,77 @@
   <div class="mega-panel" id="megaPanel" aria-hidden="true"></div>
 
   <div class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
-    <details class="mobile-group" open>
-      <summary>About AKUHS</summary>
-      <div class="mobile-sub">
-        <a href="#about">Mission, vision &amp; values <i class="ri-arrow-right-line"></i></a>
-        <a href="#why">What makes AKUHS different <i class="ri-arrow-right-line"></i></a>
-        <a href="#contact">Contact AKUHS <i class="ri-arrow-right-line"></i></a>
+    <div class="mobile-head">
+      <div class="mobile-head-top">
+        <div>
+          <b>Ain Al Khaleej University of Health Sciences</b>
+          <span>Navigate programmes, admissions, campus life, and leadership.</span>
+        </div>
+        <button class="mobile-close" id="mobileClose" aria-label="Close menu"><i class="ri-close-line"></i></button>
       </div>
-    </details>
-    <details class="mobile-group">
-      <summary>Education</summary>
-      <div class="mobile-sub">
-        <a href="#programmes">All programmes <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes" data-program-link="MD">Doctor of Medicine <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes" data-program-link="BDS">Dental Surgery <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes" data-program-link="BSN">Nursing <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes" data-program-link="BSc Medical Imaging">Medical Imaging <i class="ri-arrow-right-line"></i></a>
+      <div class="mobile-search">
+        <i class="ri-search-line"></i>
+        <input id="mobileQuickSearch" type="search" placeholder="Search the website..." aria-label="Search from menu">
       </div>
-    </details>
-    <details class="mobile-group">
-      <summary>Colleges</summary>
-      <div class="mobile-sub">
-        <a href="#programmes">College of Medicine <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes">College of Dentistry <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes">College of Nursing <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes">College of Health Sciences <i class="ri-arrow-right-line"></i></a>
-      </div>
-    </details>
-    <details class="mobile-group">
-      <summary>Admissions</summary>
-      <div class="mobile-sub">
-        <a href="#admissions">Register Your Interest <i class="ri-arrow-right-line"></i></a>
-        <a href="#programmes">Programme list <i class="ri-arrow-right-line"></i></a>
-        <a href="mailto:admissions@akuhs.ac.ae">Email Admissions <i class="ri-mail-line"></i></a>
-      </div>
-    </details>
-    <details class="mobile-group">
-      <summary>Research &amp; Student Life</summary>
-      <div class="mobile-sub">
-        <a href="#why">Research and intelligent practice <i class="ri-arrow-right-line"></i></a>
-        <a href="#campus">Virtual campus experience <i class="ri-arrow-right-line"></i></a>
-        <a href="#news">News and events <i class="ri-arrow-right-line"></i></a>
-      </div>
-    </details>
-    <details class="mobile-group">
-      <summary>Leadership &amp; Governance</summary>
-      <div class="mobile-sub">
-        <a href="#leadership">Founding leadership <i class="ri-arrow-right-line"></i></a>
-        <a href="#leadership">Chancellor and Vice Chancellor <i class="ri-arrow-right-line"></i></a>
-        <a href="#careers">Careers at AKUHS <i class="ri-arrow-right-line"></i></a>
-      </div>
-    </details>
+    </div>
+    <div class="mobile-cta">
+      <b>Founding Cohort - September 2026</b>
+      <span>Register your interest and receive programme information as admissions details are confirmed.</span>
+      <a class="btn btn-primary" href="#admissions" style="width:100%;margin:0;color:#fff">Register Your Interest <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="mobile-menu-scroll">
+      <details class="mobile-group" open>
+        <summary><span class="mobile-summary-text"><i class="ri-landmark-line"></i><span>About AKUHS<small>Mission, values, differentiation</small></span></span></summary>
+        <div class="mobile-sub">
+          <a href="#about">Mission, vision &amp; values <i class="ri-arrow-right-line"></i></a>
+          <a href="#why">What makes AKUHS different <i class="ri-arrow-right-line"></i></a>
+          <a href="#contact">Contact AKUHS <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </details>
+      <details class="mobile-group">
+        <summary><span class="mobile-summary-text"><i class="ri-graduation-cap-line"></i><span>Education<small>Nine AI-enabled programmes</small></span></span></summary>
+        <div class="mobile-sub">
+          <a href="#programmes">All programmes <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes" data-program-link="MD">Doctor of Medicine <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes" data-program-link="BDS">Dental Surgery <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes" data-program-link="BSN">Nursing <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes" data-program-link="BSc Medical Imaging">Medical Imaging <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </details>
+      <details class="mobile-group">
+        <summary><span class="mobile-summary-text"><i class="ri-building-4-line"></i><span>Colleges<small>Medicine, Dentistry, Nursing, Health Sciences</small></span></span></summary>
+        <div class="mobile-sub">
+          <a href="#programmes">College of Medicine <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes">College of Dentistry <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes">College of Nursing <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes">College of Health Sciences <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </details>
+      <details class="mobile-group">
+        <summary><span class="mobile-summary-text"><i class="ri-edit-box-line"></i><span>Admissions<small>Start your September 2026 journey</small></span></span></summary>
+        <div class="mobile-sub">
+          <a href="#admissions">Register Your Interest <i class="ri-arrow-right-line"></i></a>
+          <a href="#programmes">Programme list <i class="ri-arrow-right-line"></i></a>
+          <a href="mailto:admissions@akuhs.ac.ae">Email Admissions <i class="ri-mail-line"></i></a>
+        </div>
+      </details>
+      <details class="mobile-group">
+        <summary><span class="mobile-summary-text"><i class="ri-microscope-line"></i><span>Research &amp; Student Life<small>Innovation, campus, open days</small></span></span></summary>
+        <div class="mobile-sub">
+          <a href="#why">Research and intelligent practice <i class="ri-arrow-right-line"></i></a>
+          <a href="#campus">Virtual campus experience <i class="ri-arrow-right-line"></i></a>
+          <a href="#news">News and events <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </details>
+      <details class="mobile-group">
+        <summary><span class="mobile-summary-text"><i class="ri-user-star-line"></i><span>Leadership &amp; Governance<small>Founding leadership and standards</small></span></span></summary>
+        <div class="mobile-sub">
+          <a href="#leadership">Founding leadership <i class="ri-arrow-right-line"></i></a>
+          <a href="#leadership">Chancellor and Vice Chancellor <i class="ri-arrow-right-line"></i></a>
+          <a href="#careers">Careers at AKUHS <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </details>
+    </div>
   </div>
 
   <main>
@@ -2212,16 +2363,23 @@
       }
     });
 
-    $("#mobileToggle").addEventListener("click", () => {
+    function setMobileMenu(open) {
       const panel = $("#mobilePanel");
-      const open = panel.classList.toggle("open");
+      panel.classList.toggle("open", open);
       $("#mobileToggle").setAttribute("aria-expanded", String(open));
       $("#mobileToggle i").className = open ? "ri-close-line" : "ri-menu-3-line";
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    $("#mobileToggle").addEventListener("click", () => {
+      setMobileMenu(!$("#mobilePanel").classList.contains("open"));
+    });
+    $("#mobileClose").addEventListener("click", () => setMobileMenu(false));
+    $("#mobileQuickSearch").addEventListener("focus", () => {
+      setMobileMenu(false);
+      openSearch();
     });
     $$("#mobilePanel a").forEach(link => link.addEventListener("click", () => {
-      $("#mobilePanel").classList.remove("open");
-      $("#mobileToggle").setAttribute("aria-expanded", "false");
-      $("#mobileToggle i").className = "ri-menu-3-line";
+      setMobileMenu(false);
     }));
 
     $$(".pill").forEach(button => button.addEventListener("click", () => {
@@ -2308,6 +2466,7 @@
         $("#programModal").classList.remove("open");
         $("#searchOverlay").classList.remove("open");
         $("#assistant").classList.remove("open");
+        setMobileMenu(false);
         closeMega();
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
