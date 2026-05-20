@@ -240,7 +240,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: .25rem;
+      gap: .08rem;
       flex: 1;
     }
     .nav-link {
@@ -248,12 +248,15 @@
       display: inline-flex;
       align-items: center;
       gap: .32rem;
-      padding: 0 .72rem;
+      padding: 0 clamp(.38rem, .66vw, .72rem);
       color: var(--muted);
-      font-size: .83rem;
+      font-size: clamp(.72rem, .74vw, .83rem);
       font-weight: 800;
       transition: color .2s ease;
       position: relative;
+      border: 0;
+      background: none;
+      white-space: nowrap;
     }
     .nav-link::after {
       content: "";
@@ -270,6 +273,8 @@
     }
     .nav-link:hover, .nav-link.active { color: var(--purple); }
     .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    .nav-caret { font-size: .94rem; transition: transform .2s ease; }
+    .nav-link[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
     .nav-actions { display: flex; align-items: center; gap: .55rem; }
     .icon-btn {
       width: 42px;
@@ -308,6 +313,183 @@
       font-weight: 800;
     }
     .mobile-panel a:hover { background: rgba(111, 53, 255, .08); color: var(--purple); }
+
+    .mega-backdrop {
+      position: fixed;
+      inset: var(--nav-h) 0 0;
+      z-index: 940;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: rgba(7, 26, 54, .18);
+      transition: opacity .22s ease, visibility .22s ease;
+    }
+    .mega-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .mega-panel {
+      position: fixed;
+      top: var(--nav-h);
+      left: 50%;
+      z-index: 950;
+      width: min(1180px, calc(100vw - 34px));
+      max-height: min(72vh, 640px);
+      overflow: auto;
+      transform: translate(-50%, -12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      border: 1px solid rgba(111, 53, 255, .16);
+      border-top: 2px solid var(--purple);
+      border-radius: 0 0 30px 30px;
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      box-shadow: 0 30px 90px rgba(7, 26, 54, .18);
+      backdrop-filter: blur(22px) saturate(150%);
+      transition: opacity .22s ease, visibility .22s ease, transform .26s ease;
+    }
+    .mega-panel.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mega-content {
+      display: grid;
+      grid-template-columns: minmax(280px, .9fr) repeat(3, minmax(190px, 1fr));
+      gap: 1.4rem;
+      padding: clamp(1.2rem, 2.4vw, 2rem);
+    }
+    .mega-promo {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+      padding: 1.35rem;
+      border-radius: 24px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.24), transparent 30%),
+        linear-gradient(135deg, var(--ink), var(--purple) 72%, #4c6fff);
+    }
+    .mega-promo::after {
+      content: "";
+      position: absolute;
+      right: -56px;
+      bottom: -56px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+    }
+    .mega-promo .eyebrow { color: #d8c9ff; }
+    .mega-promo .eyebrow::before { background: #d8c9ff; }
+    .mega-promo h3 {
+      position: relative;
+      z-index: 1;
+      margin: .9rem 0 .7rem;
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 2.1vw, 2.25rem);
+      line-height: 1;
+      letter-spacing: -.03em;
+    }
+    .mega-promo p {
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,.76);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+    .mega-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .55rem;
+      margin-top: 1.25rem;
+    }
+    .mega-stat {
+      padding: .72rem;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 16px;
+      background: rgba(255,255,255,.09);
+    }
+    .mega-stat b { display: block; color: #fff; font-size: .92rem; }
+    .mega-stat span { display: block; margin-top: .18rem; color: rgba(255,255,255,.62); font-size: .66rem; line-height: 1.25; }
+    .mega-col {
+      padding: .25rem .25rem .25rem .9rem;
+      border-left: 1px solid rgba(111, 53, 255, .12);
+    }
+    .mega-col h4 {
+      margin: .2rem 0 .82rem;
+      color: var(--purple);
+      font-size: .67rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .mega-item {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .72rem;
+      border-radius: 16px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background .18s ease, transform .18s ease, color .18s ease;
+    }
+    .mega-item:hover {
+      transform: translateX(4px);
+      color: var(--ink);
+      background: rgba(111, 53, 255, .08);
+    }
+    .mega-item i {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple), #4c6fff);
+    }
+    .mega-item b { display: block; color: var(--ink); font-size: .88rem; line-height: 1.2; }
+    .mega-item span { display: block; margin-top: .18rem; font-size: .75rem; line-height: 1.35; color: var(--muted); }
+
+    .mobile-group {
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-group summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .95rem 1rem;
+      border-radius: 16px;
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .mobile-group summary::-webkit-details-marker { display: none; }
+    .mobile-group summary::after {
+      content: "+";
+      color: var(--purple);
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: transform .2s ease;
+    }
+    .mobile-group[open] summary::after { transform: rotate(45deg); }
+    .mobile-sub {
+      display: grid;
+      gap: .25rem;
+      padding: 0 .5rem .8rem 1rem;
+    }
+    .mobile-sub a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .68rem .8rem;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 800;
+    }
 
     .hero {
       position: relative;
@@ -1162,6 +1344,7 @@
     }
     @media (max-width: 1120px) {
       .nav-links { display: none; }
+      .mega-panel, .mega-backdrop { display: none; }
       .burger { display: grid; }
       .brand { min-width: 0; }
       .hero-grid, .split, .admissions-grid, .contact-grid, .news-grid { grid-template-columns: 1fr; }
@@ -1178,6 +1361,7 @@
       :root { --nav-h: 70px; }
       .wrap { width: min(100% - 28px, 1180px); }
       .brand span { display: none; }
+      .brand-text { display: none !important; }
       .brand-logo { width: 128px; }
       .nav-actions .btn { display: none; }
       .hero-meta, .trust-grid, .feature-grid, .program-grid, .field-grid, .modal-facts, .modal-list, .news-list, .footer-grid { grid-template-columns: 1fr; }
@@ -1212,30 +1396,76 @@
         </span>
       </a>
       <div class="nav-links" id="navLinks">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#programmes">Programmes</a>
-        <a class="nav-link" href="#campus">Campus</a>
-        <a class="nav-link" href="#leadership">Leadership</a>
-        <a class="nav-link" href="#admissions">Admissions</a>
-        <a class="nav-link" href="#news">News</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <button class="nav-link" data-menu="about" data-section="about" aria-expanded="false">About AKUHS <i class="ri-arrow-down-s-line nav-caret"></i></button>
+        <button class="nav-link" data-menu="education" data-section="programmes" aria-expanded="false">Education <i class="ri-arrow-down-s-line nav-caret"></i></button>
+        <button class="nav-link" data-menu="colleges" data-section="programmes" aria-expanded="false">Colleges <i class="ri-arrow-down-s-line nav-caret"></i></button>
+        <button class="nav-link" data-menu="admissions" data-section="admissions" aria-expanded="false">Admissions <i class="ri-arrow-down-s-line nav-caret"></i></button>
+        <button class="nav-link" data-menu="research" data-section="why" aria-expanded="false">Research <i class="ri-arrow-down-s-line nav-caret"></i></button>
+        <button class="nav-link" data-menu="campus" data-section="campus" aria-expanded="false">Student Life <i class="ri-arrow-down-s-line nav-caret"></i></button>
+        <button class="nav-link" data-menu="governance" data-section="leadership" aria-expanded="false">Leadership &amp; Governance <i class="ri-arrow-down-s-line nav-caret"></i></button>
       </div>
       <div class="nav-actions">
         <button class="icon-btn" id="searchOpen" aria-label="Search"><i class="ri-search-line"></i></button>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme"><i class="ri-moon-line"></i></button>
         <a class="btn btn-primary" href="#admissions">Register Interest <i class="ri-arrow-right-line"></i></a>
         <button class="icon-btn burger" id="mobileToggle" aria-label="Open menu" aria-expanded="false"><i class="ri-menu-3-line"></i></button>
       </div>
     </div>
   </nav>
+  <div class="mega-backdrop" id="megaBackdrop"></div>
+  <div class="mega-panel" id="megaPanel" aria-hidden="true"></div>
 
   <div class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
-    <a href="#about">About AKUHS <i class="ri-arrow-right-line"></i></a>
-    <a href="#programmes">Programmes <i class="ri-arrow-right-line"></i></a>
-    <a href="#campus">Campus Experience <i class="ri-arrow-right-line"></i></a>
-    <a href="#leadership">Leadership <i class="ri-arrow-right-line"></i></a>
-    <a href="#admissions">Admissions <i class="ri-arrow-right-line"></i></a>
-    <a href="#contact">Contact <i class="ri-arrow-right-line"></i></a>
+    <details class="mobile-group" open>
+      <summary>About AKUHS</summary>
+      <div class="mobile-sub">
+        <a href="#about">Mission, vision &amp; values <i class="ri-arrow-right-line"></i></a>
+        <a href="#why">What makes AKUHS different <i class="ri-arrow-right-line"></i></a>
+        <a href="#contact">Contact AKUHS <i class="ri-arrow-right-line"></i></a>
+      </div>
+    </details>
+    <details class="mobile-group">
+      <summary>Education</summary>
+      <div class="mobile-sub">
+        <a href="#programmes">All programmes <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes" data-program-link="MD">Doctor of Medicine <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes" data-program-link="BDS">Dental Surgery <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes" data-program-link="BSN">Nursing <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes" data-program-link="BSc Medical Imaging">Medical Imaging <i class="ri-arrow-right-line"></i></a>
+      </div>
+    </details>
+    <details class="mobile-group">
+      <summary>Colleges</summary>
+      <div class="mobile-sub">
+        <a href="#programmes">College of Medicine <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes">College of Dentistry <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes">College of Nursing <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes">College of Health Sciences <i class="ri-arrow-right-line"></i></a>
+      </div>
+    </details>
+    <details class="mobile-group">
+      <summary>Admissions</summary>
+      <div class="mobile-sub">
+        <a href="#admissions">Register Your Interest <i class="ri-arrow-right-line"></i></a>
+        <a href="#programmes">Programme list <i class="ri-arrow-right-line"></i></a>
+        <a href="mailto:admissions@akuhs.ac.ae">Email Admissions <i class="ri-mail-line"></i></a>
+      </div>
+    </details>
+    <details class="mobile-group">
+      <summary>Research &amp; Student Life</summary>
+      <div class="mobile-sub">
+        <a href="#why">Research and intelligent practice <i class="ri-arrow-right-line"></i></a>
+        <a href="#campus">Virtual campus experience <i class="ri-arrow-right-line"></i></a>
+        <a href="#news">News and events <i class="ri-arrow-right-line"></i></a>
+      </div>
+    </details>
+    <details class="mobile-group">
+      <summary>Leadership &amp; Governance</summary>
+      <div class="mobile-sub">
+        <a href="#leadership">Founding leadership <i class="ri-arrow-right-line"></i></a>
+        <a href="#leadership">Chancellor and Vice Chancellor <i class="ri-arrow-right-line"></i></a>
+        <a href="#careers">Careers at AKUHS <i class="ri-arrow-right-line"></i></a>
+      </div>
+    </details>
   </div>
 
   <main>
@@ -1609,6 +1839,207 @@
     const $ = (selector, scope = document) => scope.querySelector(selector);
     const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
+    const megaMenus = {
+      about: {
+        label: "About AKUHS",
+        title: "Built on clinical excellence and intelligent practice.",
+        text: "A private health sciences university in Al Ain, Abu Dhabi, rooted in UAE national values and founded on the legacy of Ain Al Khaleej Hospital.",
+        stats: [["Sep 2026", "Founding cohort"], ["Al Ain", "Abu Dhabi, UAE"], ["CAA", "Aligned"]],
+        columns: [
+          { title: "The University", items: [
+            ["ri-landmark-line", "About AKUHS", "Mission, vision and values", "#about"],
+            ["ri-sparkling-line", "What Makes Us Different", "Five structural advantages", "#why"],
+            ["ri-shield-check-line", "Accreditation Position", "CAA-aligned programmes", "#about"]
+          ]},
+          { title: "Connect", items: [
+            ["ri-map-pin-line", "Find Us", "Al Ain City, Abu Dhabi", "#contact"],
+            ["ri-mail-line", "Contact", "info@akuhs.ac.ae", "#contact"],
+            ["ri-briefcase-line", "Careers", "Join our founding team", "#careers"]
+          ]},
+          { title: "Highlights", items: [
+            ["ri-hospital-line", "Academic Health System", "Hospital-integrated learning", "#about"],
+            ["ri-robot-2-line", "AI-Native Education", "Responsible intelligent practice", "#why"]
+          ]}
+        ]
+      },
+      education: {
+        label: "Education",
+        title: "Nine health sciences programmes. One intelligent vision.",
+        text: "AI-enabled curricula, clinical readiness, and competency-based learning across medicine, dentistry, nursing, and allied health.",
+        stats: [["9", "Programmes"], ["4", "Colleges"], ["AI", "Embedded"]],
+        columns: [
+          { title: "Medicine & Dentistry", items: [
+            ["ri-heart-pulse-line", "Doctor of Medicine", "MD - 6 years - 229 CH", "#programmes", "MD"],
+            ["ri-tooth-line", "Dental Surgery", "BDS - 5 years - 206 CH", "#programmes", "BDS"]
+          ]},
+          { title: "Nursing", items: [
+            ["ri-nurse-line", "Bachelor of Science in Nursing", "BSN - 4 years - 121 CH", "#programmes", "BSN"],
+            ["ri-first-aid-kit-line", "Emergency Medical Services", "BSc EMS - 4 years - 127 CH", "#programmes", "BSc EMS"]
+          ]},
+          { title: "Health Sciences", items: [
+            ["ri-run-line", "Physiotherapy", "BSc - 4 years - 127 CH", "#programmes", "BSc Physiotherapy"],
+            ["ri-microscope-line", "Medical Laboratory Sciences", "BSc - 4 years - 127 CH", "#programmes", "BSc MLS"],
+            ["ri-scan-line", "Medical Imaging", "BSc - 4 years - 128 CH", "#programmes", "BSc Medical Imaging"],
+            ["ri-hospital-line", "Anesthesia Technology", "BSc - 4 years - 127 CH", "#programmes", "BSc ANT"],
+            ["ri-ear-line", "Audiology & Speech Therapy", "BSc - 4 years - 127 CH", "#programmes", "BSc AST"]
+          ]}
+        ]
+      },
+      colleges: {
+        label: "Colleges",
+        title: "Four colleges inside one academic health system.",
+        text: "Clinical training, simulation, and AI-enabled education work together under one institutional quality model.",
+        stats: [["4", "Colleges"], ["1", "Health system"], ["UAE", "Priorities"]],
+        columns: [
+          { title: "Colleges", items: [
+            ["ri-heart-pulse-line", "College of Medicine", "MD pathway", "#programmes"],
+            ["ri-tooth-line", "College of Dentistry", "BDS pathway", "#programmes"],
+            ["ri-nurse-line", "College of Nursing", "BSN pathway", "#programmes"]
+          ]},
+          { title: "Allied Health", items: [
+            ["ri-hospital-line", "College of Health Sciences", "Six allied health programmes", "#programmes"],
+            ["ri-microscope-line", "Biomedical and Diagnostic Learning", "Laboratory and imaging pathways", "#programmes"]
+          ]},
+          { title: "Clinical Advantage", items: [
+            ["ri-building-4-line", "Ain Al Khaleej Hospital", "Same-ownership clinical environment", "#about"],
+            ["ri-user-heart-line", "Interprofessional Learning", "Team-based healthcare education", "#why"]
+          ]}
+        ]
+      },
+      admissions: {
+        label: "Admissions",
+        title: "Founding cohort - September 2026.",
+        text: "Register your interest now and the Admissions team will share programme details, requirements, and key dates as they are confirmed.",
+        stats: [["Now", "Interest open"], ["Sep", "2026 intake"], ["9", "Choices"]],
+        columns: [
+          { title: "Start Here", items: [
+            ["ri-edit-box-line", "Register Your Interest", "Share your programme preference", "#admissions"],
+            ["ri-file-list-3-line", "Admissions Overview", "How the process works", "#admissions"],
+            ["ri-book-open-line", "Request Programme Information", "Explore all programmes", "#programmes"]
+          ]},
+          { title: "Support", items: [
+            ["ri-customer-service-2-line", "Contact Admissions", "admissions@akuhs.ac.ae", "mailto:admissions@akuhs.ac.ae"],
+            ["ri-question-answer-line", "Ask the Assistant", "Quick guidance on AKUHS", "#home"]
+          ]},
+          { title: "Useful Links", items: [
+            ["ri-calendar-line", "Founding Cohort", "September 2026", "#admissions"],
+            ["ri-shield-check-line", "Regulatory Position", "CAA-aligned design", "#about"]
+          ]}
+        ]
+      },
+      research: {
+        label: "Research",
+        title: "AI-augmented research for UAE health impact.",
+        text: "AKUHS embeds research thinking, evidence synthesis, and responsible innovation across every programme from the start.",
+        stats: [["AI", "Enabled"], ["UAE", "Impact"], ["Clinical", "Focus"]],
+        columns: [
+          { title: "Discover", items: [
+            ["ri-microscope-line", "Research Areas", "Health sciences focus areas", "#why"],
+            ["ri-article-line", "Evidence-Based Practice", "Research habits in every programme", "#programmes"],
+            ["ri-robot-2-line", "AI in Healthcare", "Responsible intelligent practice", "#why"]
+          ]},
+          { title: "Collaborate", items: [
+            ["ri-global-line", "Academic Partnerships", "International collaboration", "#contact"],
+            ["ri-heart-pulse-line", "Clinical Research", "Hospital-integrated research culture", "#about"]
+          ]},
+          { title: "Innovate", items: [
+            ["ri-lightbulb-line", "Innovation Hub", "Health innovation and startups", "#campus"],
+            ["ri-shield-star-line", "Student Research", "Graduate research pathways", "#programmes"]
+          ]}
+        ]
+      },
+      campus: {
+        label: "Student Life",
+        title: "Life at AKUHS in Al Ain, Abu Dhabi.",
+        text: "A purposeful campus environment for future healthcare professionals, with simulation, clinical skills, digital learning, and student support.",
+        stats: [["Al Ain", "Campus"], ["Clinical", "Skills"], ["Student", "Support"]],
+        columns: [
+          { title: "Experience", items: [
+            ["ri-building-line", "Campus Facilities", "Simulation and skills laboratories", "#campus"],
+            ["ri-group-line", "Student Life", "Community and activities", "#campus"],
+            ["ri-hospital-line", "Clinical Training", "Ain Al Khaleej Hospital", "#about"]
+          ]},
+          { title: "Resources", items: [
+            ["ri-book-open-line", "Library and Learning", "Digital and physical resources", "#campus"],
+            ["ri-map-2-line", "Request Campus Visit", "See AKUHS in person", "#contact"]
+          ]},
+          { title: "Updates", items: [
+            ["ri-calendar-event-line", "Open Day", "Dates to be confirmed", "#news"],
+            ["ri-newspaper-line", "News and Events", "Founding cohort announcements", "#news"]
+          ]}
+        ]
+      },
+      governance: {
+        label: "Leadership & Governance",
+        title: "Guiding AKUHS from its founding.",
+        text: "Founding leadership brings together institutional vision, clinical excellence, academic standards, and national commitment.",
+        stats: [["President", "Founder"], ["Chancellor", "Academic vision"], ["VC", "Academic affairs"]],
+        columns: [
+          { title: "Leadership", items: [
+            ["ri-award-fill", "Founding President", "H.E. Mohammed Shemel Al Memari", "#leadership"],
+            ["ri-user-star-line", "Chancellor", "Prof. Hesham Marei", "#leadership"],
+            ["ri-user-settings-line", "Vice Chancellor", "Prof. Walid Elsayed", "#leadership"]
+          ]},
+          { title: "Governance", items: [
+            ["ri-team-line", "Board of Trustees", "Institutional governance", "#leadership"],
+            ["ri-shield-check-line", "Quality and Standards", "Academic oversight", "#about"]
+          ]},
+          { title: "Messages", items: [
+            ["ri-quote-text", "Chancellor's Word", "Clinical excellence and intelligent practice", "#leadership"],
+            ["ri-message-2-line", "Academic Affairs", "Programmes and standards", "#programmes"]
+          ]}
+        ]
+      }
+    };
+
+    let megaCloseTimer;
+    function renderMega(menuKey) {
+      const menu = megaMenus[menuKey];
+      if (!menu) return;
+      $("#megaPanel").innerHTML = `
+        <div class="mega-content">
+          <div class="mega-promo">
+            <span class="eyebrow">${menu.label}</span>
+            <h3>${menu.title}</h3>
+            <p>${menu.text}</p>
+            <div class="mega-stats">${menu.stats.map(([value, label]) => `<div class="mega-stat"><b>${value}</b><span>${label}</span></div>`).join("")}</div>
+          </div>
+          ${menu.columns.map(column => `
+            <div class="mega-col">
+              <h4>${column.title}</h4>
+              ${column.items.map(item => `
+                <div class="mega-item" data-href="${item[3]}" ${item[4] ? `data-program-link="${item[4]}"` : ""}>
+                  <i class="${item[0]}"></i>
+                  <div><b>${item[1]}</b><span>${item[2]}</span></div>
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function openMega(menuKey, trigger) {
+      clearTimeout(megaCloseTimer);
+      renderMega(menuKey);
+      $$(".nav-link").forEach(link => link.setAttribute("aria-expanded", String(link === trigger)));
+      $("#megaPanel").classList.add("open");
+      $("#megaPanel").removeAttribute("aria-hidden");
+      $("#megaBackdrop").classList.add("open");
+    }
+
+    function closeMega() {
+      $$(".nav-link").forEach(link => link.setAttribute("aria-expanded", "false"));
+      $("#megaPanel").classList.remove("open");
+      $("#megaPanel").setAttribute("aria-hidden", "true");
+      $("#megaBackdrop").classList.remove("open");
+    }
+
+    function scheduleMegaClose() {
+      clearTimeout(megaCloseTimer);
+      megaCloseTimer = setTimeout(closeMega, 220);
+    }
+
     function renderPrograms(filter = "all", query = "") {
       const grid = $("#programGrid");
       const q = query.trim().toLowerCase();
@@ -1735,7 +2166,7 @@
       const navObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
-          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+          navLinks.forEach(link => link.classList.toggle("active", link.dataset.section === entry.target.id));
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
       sections.forEach(section => navObserver.observe(section));
@@ -1748,10 +2179,37 @@
     }, { passive: true });
 
     $("#topBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    $("#themeToggle").addEventListener("click", () => {
-      const isDark = document.documentElement.dataset.theme === "dark";
-      document.documentElement.dataset.theme = isDark ? "" : "dark";
-      $("#themeToggle i").className = isDark ? "ri-moon-line" : "ri-sun-line";
+
+    $$(".nav-link").forEach(link => {
+      link.addEventListener("mouseenter", () => openMega(link.dataset.menu, link));
+      link.addEventListener("focus", () => openMega(link.dataset.menu, link));
+      link.addEventListener("mouseleave", scheduleMegaClose);
+      link.addEventListener("click", () => {
+        if ($("#megaPanel").classList.contains("open") && link.getAttribute("aria-expanded") === "true") {
+          closeMega();
+        } else {
+          openMega(link.dataset.menu, link);
+        }
+      });
+    });
+    $("#megaPanel").addEventListener("mouseenter", () => clearTimeout(megaCloseTimer));
+    $("#megaPanel").addEventListener("mouseleave", scheduleMegaClose);
+    $("#megaBackdrop").addEventListener("click", closeMega);
+    $("#megaPanel").addEventListener("click", event => {
+      const item = event.target.closest(".mega-item");
+      if (!item) return;
+      const href = item.dataset.href;
+      closeMega();
+      if (href.startsWith("mailto:")) {
+        window.location.href = href;
+        return;
+      }
+      window.location.hash = href;
+      const programCode = item.dataset.programLink;
+      if (programCode) {
+        const idx = programmes.findIndex(programme => programme.code === programCode);
+        if (idx >= 0) setTimeout(() => openProgram(idx), 420);
+      }
     });
 
     $("#mobileToggle").addEventListener("click", () => {
@@ -1850,6 +2308,7 @@
         $("#programModal").classList.remove("open");
         $("#searchOverlay").classList.remove("open");
         $("#assistant").classList.remove("open");
+        closeMega();
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
