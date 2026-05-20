@@ -1150,7 +1150,7 @@
       padding-top: clamp(60px, 8vw, 110px);
       background: linear-gradient(180deg, #fff, var(--bg-soft));
     }
-    .profile-page.open { display: block; }
+    .profile-page.open, .profile-page:target { display: block; }
     .profile-card {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -1182,6 +1182,13 @@
       line-height: 1.55;
       font-style: italic;
     }
+    .profile-list { display: grid; gap: .65rem; margin-top: 1rem; }
+    .profile-list li { color: var(--muted); line-height: 1.65; margin-left: 1.1rem; }
+    .board-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.4rem; }
+    .board-tile { padding: 1.2rem; border: 1px solid rgba(111,53,255,.12); border-radius: 22px; background: rgba(111,53,255,.06); }
+    .board-tile i { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--purple), #4c6fff); margin-bottom: .75rem; }
+    .board-tile b { display: block; }
+    .board-tile span { display: block; margin-top: .28rem; color: var(--muted); font-size: .82rem; line-height: 1.45; }
 
     .leader-grid {
       display: grid;
@@ -1595,6 +1602,7 @@
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .leader-grid, .steps { grid-template-columns: 1fr; }
       .detail-layout, .profile-card { grid-template-columns: 1fr; }
+      .board-grid { grid-template-columns: repeat(2, 1fr); }
       .detail-side { position: static; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -1618,6 +1626,7 @@
       .trust-item { border-right: 0; border-bottom: 1px solid var(--line); }
       .trust-item:last-child { border-bottom: 0; }
       .program-card { min-height: auto; }
+      .board-grid { grid-template-columns: 1fr; }
       .footer-bottom { display: block; }
       .assistant, .assistant-fab, .top-btn { right: .85rem; }
     }
@@ -1721,8 +1730,10 @@
       <details class="mobile-group">
         <summary><span class="mobile-summary-text"><i class="ri-user-star-line"></i><span>Leadership &amp; Governance<small>Founding leadership and standards</small></span></span></summary>
         <div class="mobile-sub">
-          <a href="#leadership">Founding leadership <i class="ri-arrow-right-line"></i></a>
-          <a href="#chancellor-profile" data-chancellor-link>Chancellor's profile and word <i class="ri-arrow-right-line"></i></a>
+          <a href="#president-profile">President / Founder <i class="ri-arrow-right-line"></i></a>
+          <a href="#board-profile">Board of Trustees <i class="ri-arrow-right-line"></i></a>
+          <a href="#chancellor-profile">Chancellor <i class="ri-arrow-right-line"></i></a>
+          <a href="#vice-chancellor-profile">Vice Chancellor <i class="ri-arrow-right-line"></i></a>
           <a href="#careers">Careers at AKUHS <i class="ri-arrow-right-line"></i></a>
         </div>
       </details>
@@ -1866,10 +1877,28 @@
             <span class="eyebrow">Leadership and governance</span>
             <h2 class="title">Guided by clinical, academic, and institutional <em>leadership.</em></h2>
           </div>
-          <p class="lead">The Chancellor's profile and message are the primary leadership content prepared for publication review. Founder and Chairman messages remain to be confirmed.</p>
+          <p class="lead">Leadership &amp; Governance brings together the President / Founder, Board of Trustees, Chancellor, and Vice Chancellor. Select a profile below to read the full page content.</p>
         </div>
-        <div class="leader-grid" style="grid-template-columns:minmax(0,420px);justify-content:center">
-          <article class="leader card reveal" onclick="openChancellorPage()" tabindex="0" role="button" aria-label="Open Chancellor profile and message">
+        <div class="leader-grid">
+          <a class="leader card reveal" href="#president-profile" aria-label="Open President and Founder profile">
+            <div class="portrait"><img src="assets/img/chairman-memari.png" alt="H.E. Mohammed Shemel Al Memari" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span style="display:none">MM</span></div>
+            <div class="leader-body">
+              <h3>H.E. Mohammed Shemel Al Memari</h3>
+              <span class="leader-role">President &amp; Founder</span>
+              <p>Founder and owner of Ain Al Khaleej Hospital, establishing AKUHS around hospital-integrated health sciences education.</p>
+              <span class="learn">Read President's Word <i class="ri-arrow-right-line"></i></span>
+            </div>
+          </a>
+          <a class="leader card reveal" href="#board-profile" aria-label="Open Board of Trustees profile">
+            <div class="portrait"><span>BT</span></div>
+            <div class="leader-body">
+              <h3>Board of Trustees</h3>
+              <span class="leader-role">Institutional Governance</span>
+              <p>Strategic oversight, academic standards, quality assurance, and institutional governance for AKUHS.</p>
+              <span class="learn">View Governance <i class="ri-arrow-right-line"></i></span>
+            </div>
+          </a>
+          <a class="leader card reveal" href="#chancellor-profile" aria-label="Open Chancellor profile and message">
             <div class="portrait"><img src="assets/img/chancellor-marei.png" alt="Prof. Hesham Marei" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span style="display:none">HM</span></div>
             <div class="leader-body">
               <h3>Prof. Hesham Marei</h3>
@@ -1877,7 +1906,60 @@
               <p>DDSc, PhD. A scholar of medical education and oral and maxillofacial surgery whose vision frames clinical excellence and intelligent practice as one discipline.</p>
               <span class="learn">Read Chancellor's Message <i class="ri-arrow-right-line"></i></span>
             </div>
-          </article>
+          </a>
+          <a class="leader card reveal" href="#vice-chancellor-profile" aria-label="Open Vice Chancellor profile and message">
+            <div class="portrait"><img src="assets/img/vc-walid-elsayed.jpg" alt="Prof. Walid Elsayed" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span style="display:none">WE</span></div>
+            <div class="leader-body">
+              <h3>Prof. Walid Elsayed</h3>
+              <span class="leader-role">Founding Vice Chancellor for Academic Affairs</span>
+              <p>BDS, MSc, PhD, MHPE. Academic leader in accreditation, curriculum design, simulation-based learning, and responsible AI.</p>
+              <span class="learn">Read Vice Chancellor's Word <i class="ri-arrow-right-line"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-page" id="president-profile">
+      <div class="wrap">
+        <div class="profile-card">
+          <img src="assets/img/chairman-memari.png" alt="H.E. Mohammed Shemel Al Memari, President and Founder" onerror="this.src='assets/img/img01.png'">
+          <div>
+            <span class="eyebrow">President &amp; Founder</span>
+            <h2>H.E. Mohammed Shemel Al Memari</h2>
+            <span class="profile-role">President and Founder, Ain Al Khaleej University of Health Sciences</span>
+            <p class="lead">H.E. Mohammed Shemel Al Memari is the President and Founder of Ain Al Khaleej University of Health Sciences. As the founder and owner of Ain Al Khaleej Hospital, H.E. Al Memari established AKUHS with a clear conviction: clinical excellence and education must be built together, inside a real academic health system, from the very first day.</p>
+            <blockquote class="profile-quote">Our university is built from the legacy of Ain Al Khaleej Hospital — a legacy of compassion, excellence, and service to this community and this nation.</blockquote>
+            <p class="lead">His vision for AKUHS is rooted in service to UAE healthcare, Emiratisation, and the belief that the next generation of healthcare professionals deserves both clinical mastery and the intelligence the modern era demands.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#admissions">Register Your Interest <i class="ri-arrow-right-line"></i></a>
+              <a class="btn btn-soft" href="#leadership">Back to Leadership <i class="ri-arrow-up-line"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-page" id="board-profile">
+      <div class="wrap">
+        <div class="profile-card" style="grid-template-columns:1fr">
+          <div>
+            <span class="eyebrow">Institutional Governance</span>
+            <h2>Board of Trustees</h2>
+            <span class="profile-role">Strategic oversight and university governance</span>
+            <p class="lead">The Board of Trustees provides strategic oversight and institutional governance for Ain Al Khaleej University of Health Sciences. The Board ensures that AKUHS operates in alignment with its mission, national regulatory requirements, and the highest international standards of higher education governance.</p>
+            <div class="board-grid">
+              <div class="board-tile"><i class="ri-user-star-line"></i><b>Chairperson</b><span>Board of Trustees leadership.</span></div>
+              <div class="board-tile"><i class="ri-government-line"></i><b>Board Members</b><span>Institutional and academic leaders.</span></div>
+              <div class="board-tile"><i class="ri-shield-check-line"></i><b>Quality &amp; Standards</b><span>Academic oversight and assurance.</span></div>
+              <div class="board-tile"><i class="ri-hospital-line"></i><b>Clinical Representatives</b><span>Hospital and healthcare partners.</span></div>
+            </div>
+            <p class="lead" style="margin-top:1.4rem">Board membership and full governance structure will be published following formal confirmation and approval by the Office of the Chancellor.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Contact AKUHS <i class="ri-mail-line"></i></a>
+              <a class="btn btn-soft" href="#leadership">Back to Leadership <i class="ri-arrow-up-line"></i></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1894,6 +1976,31 @@
             <blockquote class="profile-quote">We are living through a quiet transformation in medicine. Clinical excellence and <em>intelligent practice</em> are not parallel ambitions — they are one discipline, taught as one.</blockquote>
             <p class="lead">AKUHS is built from the legacy of Ain Al Khaleej Hospital — inheriting its compassion and clinical excellence, and extending them into education where students learn within genuine healthcare settings. Graduates will be clinically ready, ethically anchored, and human-centred.</p>
             <p class="lead" style="margin-top:1rem">His academic record includes 60+ peer-reviewed articles, more than 1,260 citations, and an H-index of 20. As Dean of the College of Dentistry at Gulf Medical University, he led the first BDS programme in the UAE to earn Australian Dental Council international accreditation.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#programmes">Explore Programmes <i class="ri-arrow-right-line"></i></a>
+              <a class="btn btn-soft" href="#leadership">Back to Leadership <i class="ri-arrow-up-line"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-page" id="vice-chancellor-profile">
+      <div class="wrap">
+        <div class="profile-card">
+          <img src="assets/img/vc-walid-elsayed.jpg" alt="Prof. Walid Elsayed, Founding Vice Chancellor for Academic Affairs">
+          <div>
+            <span class="eyebrow">Vice Chancellor</span>
+            <h2>Prof. Walid Elsayed</h2>
+            <span class="profile-role">Founding Vice Chancellor for Academic Affairs</span>
+            <p class="lead">Prof. Walid Elsayed is the founding Vice Chancellor for Academic Affairs at AKUHS. A Cairo University-trained dentist and University of Leeds PhD graduate, he contributed to global discoveries identifying WDR72, CNNM4, C4orf26, and GPR68 as key genes in dental biomineralization.</p>
+            <blockquote class="profile-quote">AKUHS has been founded with a singular purpose: to develop competent healthcare professionals who deliver excellent patient care and meaningful research through AI-enabled practices aligned with national priorities and benchmarked against the highest global standards.</blockquote>
+            <p class="lead">As former Vice Dean and BDS Programme Director at Gulf Medical University, Prof. Walid led the first BDS programme in the UAE accredited by the Australian Dental Council. His work spans cancer biology, simulation-based learning, quality assurance, and responsible AI use in health sciences education.</p>
+            <ul class="profile-list">
+              <li>Academic strategy built around AI-enabled learning, intelligent clinical practice, research and innovation, national impact, and global recognition.</li>
+              <li>Commitment to graduates measured by readiness, character, and contribution.</li>
+              <li>Focus on responsible use of intelligent tools in the clinical and academic journey.</li>
+            </ul>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#programmes">Explore Programmes <i class="ri-arrow-right-line"></i></a>
               <a class="btn btn-soft" href="#leadership">Back to Leadership <i class="ri-arrow-up-line"></i></a>
@@ -1965,6 +2072,24 @@
             <a class="btn btn-primary" href="mailto:careers@akuhs.ac.ae">Submit Your CV <i class="ri-send-plane-line"></i></a>
             <a class="btn btn-soft" href="#about">Learn About AKUHS <i class="ri-arrow-right-line"></i></a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact" id="legal">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Legal and policy</span>
+            <h2 class="title">Website policies and <em>disclaimer.</em></h2>
+          </div>
+          <p class="lead">These launch-ready policy placeholders should be reviewed by legal counsel before public data collection or production launch.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature card reveal"><i class="ri-shield-user-line"></i><h3>Privacy Policy</h3><p>Student and enquiry data handling must align with applicable UAE data protection requirements before forms go live.</p></div>
+          <div class="feature card reveal"><i class="ri-file-list-3-line"></i><h3>Terms of Use</h3><p>Website use is subject to institutional review and final publication approval.</p></div>
+          <div class="feature card reveal"><i class="ri-error-warning-line"></i><h3>Disclaimer</h3><p>Programme details and admissions information are provided for guidance and may change subject to institutional and regulatory approval.</p></div>
+          <div class="feature card reveal"><i class="ri-cookie-line"></i><h3>Cookie Notice</h3><p>Cookie consent should default to the most privacy-preserving option when implemented in production.</p></div>
         </div>
       </div>
     </section>
@@ -2051,7 +2176,7 @@
     </div>
     <div class="wrap footer-bottom">
       <span>&copy; 2026 Ain Al Khaleej University of Health Sciences. All rights reserved.</span>
-      <span>CAA-aligned programmes | Founding cohort September 2026</span>
+      <span><a href="#legal" style="display:inline;color:inherit;margin:0">Privacy Policy</a> · <a href="#legal" style="display:inline;color:inherit;margin:0">Terms of Use</a> · <a href="#legal" style="display:inline;color:inherit;margin:0">Disclaimer</a> · <a href="#legal" style="display:inline;color:inherit;margin:0">Cookie Notice</a></span>
     </div>
   </footer>
 
@@ -2242,21 +2367,24 @@
       },
       governance: {
         label: "Leadership & Governance",
-        title: "Chancellor's leadership and governance.",
-        text: "Public leadership content is centred on the Chancellor's profile and message while Founder, Chairman, and additional academic leadership pages remain to be confirmed.",
-        stats: [["Chancellor", "Academic vision"], ["Board", "TBC"], ["Messages", "Approval required"]],
+        title: "President, Board, Chancellor, and Vice Chancellor.",
+        text: "Leadership & Governance presents AKUHS institutional vision, oversight, academic leadership, and university standards.",
+        stats: [["President", "Founder"], ["Board", "Governance"], ["Chancellor", "Academic vision"]],
         columns: [
           { title: "Leadership", items: [
+            ["ri-award-fill", "President", "H.E. Mohammed Shemel Al Memari, Founder", "#president-profile"],
+            ["ri-team-line", "Board of Trustees", "Institutional governance", "#board-profile"],
             ["ri-user-star-line", "Chancellor", "Prof. Hesham Marei", "#chancellor-profile"],
-            ["ri-quote-text", "Chancellor's Message", "Clinical excellence and intelligent practice", "#chancellor-profile"]
+            ["ri-user-settings-line", "Vice Chancellor", "Prof. Walid Elsayed", "#vice-chancellor-profile"]
           ]},
           { title: "Governance", items: [
-            ["ri-team-line", "Board of Trustees", "To be confirmed", "#leadership"],
-            ["ri-shield-check-line", "Quality and Standards", "Academic oversight", "#about"]
+            ["ri-shield-check-line", "Quality and Standards", "Academic oversight", "#board-profile"],
+            ["ri-government-line", "Board Members", "Institutional and academic leaders", "#board-profile"]
           ]},
           { title: "Messages", items: [
             ["ri-message-2-line", "Chancellor's Word", "Profile and prepared message", "#chancellor-profile"],
-            ["ri-lock-line", "Additional Messages", "To be confirmed before publication", "#leadership"]
+            ["ri-quote-text", "President's Word", "Founder vision and institutional legacy", "#president-profile"],
+            ["ri-message-3-line", "Vice Chancellor's Word", "Academic strategy and standards", "#vice-chancellor-profile"]
           ]}
         ]
       }
@@ -2451,7 +2579,11 @@
       const pages = [
         { title: "About AKUHS", href: "#about", desc: "Mission, values, academic health system" },
         { title: "Admissions", href: "#admissions", desc: "Register your interest for September 2026" },
-        { title: "Leadership", href: "#leadership", desc: "Chancellor profile and governance notes" },
+        { title: "Leadership & Governance", href: "#leadership", desc: "President, Board, Chancellor, and Vice Chancellor" },
+        { title: "President / Founder", href: "#president-profile", desc: "H.E. Mohammed Shemel Al Memari" },
+        { title: "Board of Trustees", href: "#board-profile", desc: "Institutional governance and oversight" },
+        { title: "Chancellor", href: "#chancellor-profile", desc: "Prof. Hesham Marei profile and word" },
+        { title: "Vice Chancellor", href: "#vice-chancellor-profile", desc: "Prof. Walid Elsayed academic affairs profile" },
         { title: "Campus Experience", href: "#campus", desc: "Simulation, labs, AI learning, research" },
         { title: "Contact", href: "#contact", desc: "Emails and enquiry form" },
         ...programmes.map(p => ({ title: p.name, href: "#programmes", desc: `${p.code} - ${p.college} - ${p.years}` }))
@@ -2479,7 +2611,7 @@
       if (q.includes("program") || q.includes("programme") || q.includes("md") || q.includes("bds") || q.includes("nursing")) return "AKUHS programme areas include MD, BDS, BSN, Physiotherapy, Medical Laboratory Sciences, Medical Imaging, Anesthesia Technology, Audiology and Speech Therapy, and Emergency Medical Services. Public programme availability remains subject to institutional and regulatory approval.";
       if (q.includes("ai") || q.includes("intelligent")) return "AI is embedded from Orientation Week and used to strengthen clinical reasoning, evidence synthesis, communication, and safe practice. It supports human judgement; it does not replace it.";
       if (q.includes("contact") || q.includes("email")) return "General enquiries: info@akuhs.ac.ae. Admissions: admissions@akuhs.ac.ae. Careers: careers@akuhs.ac.ae. Location: Al Ain City, Abu Dhabi, UAE.";
-      if (q.includes("leader") || q.includes("chancellor") || q.includes("president")) return "The approved public leadership focus is the Chancellor profile: Prof. Hesham Marei, DDSc, PhD. Founder, Chairman, and other leadership messages are to be confirmed before publication.";
+      if (q.includes("leader") || q.includes("chancellor") || q.includes("president") || q.includes("board") || q.includes("vice")) return "Leadership & Governance includes the President / Founder H.E. Mohammed Shemel Al Memari, the Board of Trustees, Chancellor Prof. Hesham Marei, and Vice Chancellor Prof. Walid Elsayed.";
       return "I can help with programmes, admissions, AI-enabled learning, leadership, careers, and contact details. For official guidance, email info@akuhs.ac.ae or admissions@akuhs.ac.ae.";
     }
 
