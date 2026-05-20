@@ -214,7 +214,13 @@
         linear-gradient(135deg, var(--purple), #314dff 60%, var(--aqua));
       box-shadow: 0 12px 28px rgba(111, 53, 255, .25);
     }
-    .brand small, .brand span { display: block; line-height: 1.2; }
+    .brand-logo {
+      width: clamp(138px, 13vw, 198px);
+      max-height: 58px;
+      object-fit: contain;
+    }
+    .brand-logo + .brand-text { display: none; }
+    .brand small, .brand-text > span:not(.brand-mark) { display: block; line-height: 1.2; }
     .brand small {
       color: var(--purple);
       font-size: .64rem;
@@ -306,16 +312,52 @@
     .hero {
       position: relative;
       min-height: calc(100svh - var(--nav-h));
-      display: grid;
-      align-items: center;
-      padding: clamp(42px, 6vw, 78px) 0 clamp(70px, 8vw, 120px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0 0 clamp(70px, 8vw, 120px);
       overflow: hidden;
     }
+    .hero-photo {
+      position: relative;
+      width: 100%;
+      height: clamp(520px, 72vh, 900px);
+      min-height: 520px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(111, 53, 255, .12), transparent 26vw),
+        radial-gradient(circle at 90% 10%, rgba(40, 184, 255, .12), transparent 24vw),
+        linear-gradient(180deg, #fbfdff, #eef4ff);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      filter: none;
+    }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 32%;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0), color-mix(in srgb, var(--bg) 94%, transparent) 82%, var(--bg));
+    }
     .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
-      gap: clamp(2rem, 5vw, 5rem);
-      align-items: center;
+      display: block;
+      margin-top: -88px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-copy {
+      width: min(100%, 1080px);
+      padding: clamp(1.5rem, 4vw, 3.3rem);
+      border: 1px solid rgba(111, 53, 255, .16);
+      border-radius: 34px;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
     }
     .hero h1 {
       margin: 1rem 0 1.25rem;
@@ -339,6 +381,25 @@
       margin-top: 2rem;
       max-width: 680px;
     }
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .hero-avatars { display: flex; }
+    .hero-avatars img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--bg);
+      margin-left: -12px;
+      box-shadow: 0 8px 18px rgba(7, 26, 54, .14);
+    }
+    .hero-avatars img:first-child { margin-left: 0; }
+    .hero-proof span { color: var(--muted); font-size: .86rem; font-weight: 700; }
     .meta-card {
       padding: 1rem;
       border: 1px solid rgba(111, 53, 255, .16);
@@ -489,6 +550,33 @@
         radial-gradient(circle at 78% 18%, rgba(40, 184, 255, .18), transparent 24%),
         linear-gradient(135deg, rgba(111, 53, 255, .08), rgba(40, 184, 255, .06));
     }
+    .media-photo {
+      position: relative;
+      min-height: 480px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .media-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.04) contrast(1.02);
+    }
+    .media-caption {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 1rem;
+      border-radius: 20px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(7,26,54,.86), rgba(111,53,255,.72));
+      box-shadow: 0 20px 44px rgba(7, 26, 54, .18);
+    }
+    .media-caption b { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1; }
+    .media-caption span { display: block; margin-top: .35rem; color: rgba(255,255,255,.74); font-size: .84rem; line-height: 1.5; }
     .visual-card .orb {
       position: absolute;
       border-radius: 50%;
@@ -599,7 +687,7 @@
     .program-card {
       position: relative;
       min-height: 330px;
-      padding: 1.35rem;
+      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -607,6 +695,13 @@
       cursor: pointer;
     }
     .program-card:hover { transform: translateY(-8px); border-color: rgba(111, 53, 255, .34); box-shadow: var(--shadow); }
+    .program-photo {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(111, 53, 255, .12);
+    }
+    .program-content { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .program-icon {
       width: 58px;
       height: 58px;
@@ -685,6 +780,14 @@
       background:
         radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .28), transparent 24%),
         linear-gradient(135deg, var(--ink), var(--purple) 72%, var(--aqua));
+      overflow: hidden;
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      object-position: top center;
     }
     .portrait span {
       width: 110px;
@@ -807,6 +910,12 @@
     }
     .news-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .news-card { padding: 1.25rem; }
+    .news-card img {
+      width: calc(100% + 2.5rem);
+      height: 170px;
+      margin: -1.25rem -1.25rem 1rem;
+      object-fit: cover;
+    }
     .news-card small {
       color: var(--purple);
       font-size: .68rem;
@@ -1057,6 +1166,8 @@
       .brand { min-width: 0; }
       .hero-grid, .split, .admissions-grid, .contact-grid, .news-grid { grid-template-columns: 1fr; }
       .campus-art { min-height: 500px; }
+      .hero-photo { height: clamp(420px, 62vw, 660px); min-height: 420px; }
+      .hero-grid { margin-top: -58px; }
       .trust-grid { grid-template-columns: repeat(3, 1fr); }
       .trust-item:nth-child(3) { border-right: 0; }
       .feature-grid, .program-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1067,9 +1178,13 @@
       :root { --nav-h: 70px; }
       .wrap { width: min(100% - 28px, 1180px); }
       .brand span { display: none; }
+      .brand-logo { width: 128px; }
       .nav-actions .btn { display: none; }
       .hero-meta, .trust-grid, .feature-grid, .program-grid, .field-grid, .modal-facts, .modal-list, .news-list, .footer-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 2.2rem; }
+      .hero { padding-top: 0; }
+      .hero-photo { height: clamp(330px, 78vw, 470px); min-height: 330px; }
+      .hero-grid { margin-top: -34px; }
+      .hero-copy { border-radius: 24px; padding: 1.35rem; }
       .hero h1 { font-size: clamp(3.1rem, 17vw, 5.8rem); }
       .campus-art { min-height: 420px; border-radius: 30px; }
       .float-chip { display: none; }
@@ -1089,8 +1204,9 @@
   <nav class="nav" aria-label="Primary navigation">
     <div class="nav-inner">
       <a class="brand" href="#home" aria-label="AKUHS home">
-        <span class="brand-mark" aria-hidden="true">AK</span>
-        <span>
+        <img class="brand-logo" src="assets/img/logo-full-new.png" alt="AKUHS logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-text">
+          <span class="brand-mark" aria-hidden="true">AK</span>
           <small>AKUHS</small>
           <span>Ain Al Khaleej University of Health Sciences</span>
         </span>
@@ -1124,6 +1240,9 @@
 
   <main>
     <section class="hero" id="home">
+      <div class="hero-photo reveal">
+        <img src="assets/img/university.png" alt="Ain Al Khaleej University of Health Sciences campus header">
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-copy reveal">
           <span class="eyebrow">Founding cohort - September 2026</span>
@@ -1138,15 +1257,13 @@
             <div class="meta-card"><strong>4</strong><span>Colleges in one academic health system</span></div>
             <div class="meta-card"><strong>AI</strong><span>Embedded from Orientation Week</span></div>
           </div>
-        </div>
-        <div class="campus-art reveal" aria-label="Illustrated AKUHS campus">
-          <div class="tower"></div>
-          <div class="float-chip chip-ai"><i class="ri-robot-2-line"></i> AI-native curriculum</div>
-          <div class="float-chip chip-clinic"><i class="ri-hospital-line"></i> Hospital integrated</div>
-          <div class="float-chip chip-caa"><i class="ri-shield-star-line"></i> CAA-aligned</div>
-          <div class="campus-ribbon">
-            <strong>Al Ain, Abu Dhabi, UAE</strong>
-            <span>Purpose-built for healthcare education, simulation, research, and clinical readiness.</span>
+          <div class="hero-proof">
+            <div class="hero-avatars" aria-hidden="true">
+              <img src="assets/img/img01.png" alt="">
+              <img src="assets/img/img02.png" alt="">
+              <img src="assets/img/img04.png" alt="">
+            </div>
+            <span>Founding cohort applicants, families, and future healthcare leaders.</span>
           </div>
         </div>
       </div>
@@ -1164,13 +1281,11 @@
 
     <section class="section" id="about">
       <div class="wrap split">
-        <div class="card visual-card reveal">
-          <span class="orb one"></span>
-          <span class="orb two"></span>
-          <div class="device">
-            <span class="hotspot one"><i class="ri-heart-pulse-line"></i> Clinical Skills</span>
-            <span class="hotspot two"><i class="ri-microscope-line"></i> Labs</span>
-            <span class="hotspot three"><i class="ri-brain-line"></i> AI Studio</span>
+        <div class="card media-photo reveal">
+          <img src="assets/img/img03.png" alt="Ain Al Khaleej Hospital clinical learning environment">
+          <div class="media-caption">
+            <b>Clinical learning inside a real health system</b>
+            <span>Ain Al Khaleej Hospital anchors AKUHS clinical readiness.</span>
           </div>
         </div>
         <div class="reveal">
@@ -1239,13 +1354,11 @@
             <button class="btn btn-soft" data-open-search>Find a Programme <i class="ri-search-line"></i></button>
           </div>
         </div>
-        <div class="card visual-card reveal">
-          <span class="orb one"></span>
-          <span class="orb two"></span>
-          <div class="device">
-            <span class="hotspot one"><i class="ri-map-pin-fill"></i> Simulation Centre</span>
-            <span class="hotspot two"><i class="ri-map-pin-fill"></i> Clinical Labs</span>
-            <span class="hotspot three"><i class="ri-map-pin-fill"></i> Research Hub</span>
+        <div class="card media-photo reveal">
+          <img src="assets/img/ar-campus-tablet.png" alt="AKUHS virtual campus experience">
+          <div class="media-caption">
+            <b>Virtual campus preview</b>
+            <span>Simulation, clinical labs, biomedical science, and AI learning spaces.</span>
           </div>
         </div>
       </div>
@@ -1262,7 +1375,7 @@
         </div>
         <div class="leader-grid">
           <article class="leader card reveal">
-            <div class="portrait"><span>MM</span></div>
+            <div class="portrait"><img src="assets/img/chairman-memari.png" alt="H.E. Mohammed Shemel Al Memari" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span style="display:none">MM</span></div>
             <div class="leader-body">
               <h3>H.E. Mohammed Shemel Al Memari</h3>
               <span class="leader-role">Founding President</span>
@@ -1270,7 +1383,7 @@
             </div>
           </article>
           <article class="leader card reveal">
-            <div class="portrait"><span>HM</span></div>
+            <div class="portrait"><img src="assets/img/chancellor-marei.png" alt="Prof. Hesham Marei" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span style="display:none">HM</span></div>
             <div class="leader-body">
               <h3>Prof. Hesham Marei</h3>
               <span class="leader-role">Founding Chancellor</span>
@@ -1278,7 +1391,7 @@
             </div>
           </article>
           <article class="leader card reveal">
-            <div class="portrait"><span>WE</span></div>
+            <div class="portrait"><img src="assets/img/vc-walid-elsayed.jpg" alt="Prof. Walid Elsayed" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span style="display:none">WE</span></div>
             <div class="leader-body">
               <h3>Prof. Walid Elsayed</h3>
               <span class="leader-role">Founding Vice Chancellor for Academic Affairs</span>
@@ -1327,10 +1440,10 @@
         </div>
         <div class="news-grid">
           <div class="news-list reveal">
-            <article class="news-card card"><small>Announcement - 2026</small><h3>AKUHS Announces Founding Cohort for September 2026</h3><p>The University prepares to welcome the first generation of students to a new model of health sciences education in Al Ain.</p></article>
-            <article class="news-card card"><small>Admissions - 2026</small><h3>Register Your Interest Now</h3><p>Prospective students can register interest for MD, BDS, Nursing, and allied health programmes.</p></article>
-            <article class="news-card card"><small>Leadership - 2026</small><h3>Chancellor Shares Vision for AKUHS</h3><p>Prof. Hesham Marei outlines a future where clinical excellence and intelligent practice are taught as one discipline.</p></article>
-            <article class="news-card card"><small>Academic - 2026</small><h3>AI-Enabled Curriculum Across Programmes</h3><p>Responsible AI literacy is embedded from Orientation Week and reinforced across clinical learning.</p></article>
+            <article class="news-card card"><img src="assets/img/h2.jpg" alt="AKUHS founding cohort announcement"><small>Announcement - 2026</small><h3>AKUHS Announces Founding Cohort for September 2026</h3><p>The University prepares to welcome the first generation of students to a new model of health sciences education in Al Ain.</p></article>
+            <article class="news-card card"><img src="assets/img/h3.jpg" alt="AKUHS admissions announcement"><small>Admissions - 2026</small><h3>Register Your Interest Now</h3><p>Prospective students can register interest for MD, BDS, Nursing, and allied health programmes.</p></article>
+            <article class="news-card card"><img src="assets/img/h4.jpg" alt="AKUHS leadership announcement"><small>Leadership - 2026</small><h3>Chancellor Shares Vision for AKUHS</h3><p>Prof. Hesham Marei outlines a future where clinical excellence and intelligent practice are taught as one discipline.</p></article>
+            <article class="news-card card"><img src="assets/img/h1.jpg" alt="AKUHS AI-enabled curriculum"><small>Academic - 2026</small><h3>AI-Enabled Curriculum Across Programmes</h3><p>Responsible AI literacy is embedded from Orientation Week and reinforced across clinical learning.</p></article>
           </div>
           <div class="event-list reveal">
             <div class="event card"><div class="event-date">TBC</div><div><span>Al Ain Campus</span><b>Open Day and Campus Visit</b></div></div>
@@ -1401,8 +1514,9 @@
     <div class="wrap footer-grid">
       <div>
         <a class="brand" href="#home" style="color:#fff">
-          <span class="brand-mark">AK</span>
-          <span>
+          <img class="brand-logo" src="assets/img/logo-white.png" alt="AKUHS white logo" onerror="this.src='assets/img/logo-full-new.png'">
+          <span class="brand-text">
+            <span class="brand-mark">AK</span>
             <small style="color:#c7a7ff">AKUHS</small>
             <span style="color:#fff">Ain Al Khaleej University of Health Sciences</span>
           </span>
@@ -1481,15 +1595,15 @@
 
   <script>
     const programmes = [
-      { code: "MD", name: "Doctor of Medicine", college: "Medicine", years: "6 years", credits: "229 CH", icon: "ri-heart-pulse-line", summary: "Competency-based medical degree aligned to EmiratesMEDs and benchmarked to WFME expectations.", careers: ["Internship and UAE medical licensure pathways", "Residency training", "Clinical practice", "Academic medicine", "Clinical AI and health systems research"] },
-      { code: "BDS", name: "Bachelor of Dental Surgery", college: "Dentistry", years: "5 years", credits: "206 CH", icon: "ri-tooth-line", summary: "Digital dentistry, preclinical simulation, and supervised patient care in a five-year dental programme.", careers: ["General dental practice", "Hospital dentistry", "Postgraduate specialization", "Community oral health", "Digital dentistry"] },
-      { code: "BSN", name: "Bachelor of Science in Nursing", college: "Nursing", years: "4 years", credits: "121 CH", icon: "ri-nurse-line", summary: "Person-centred nursing programme with simulation from Year 1 and AI in Healthcare from Semester 1.", careers: ["Registered nurse roles", "Critical care and specialty pathways", "Community nursing", "Nursing informatics", "Quality improvement"] },
-      { code: "BSc Physiotherapy", name: "Bachelor of Science in Physiotherapy", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-run-line", summary: "Rehabilitation science, movement analysis, therapeutic exercise, and AI-enabled clinical reasoning.", careers: ["Physiotherapy practice", "Rehabilitation services", "Sports and movement health", "Clinical education", "Research roles"] },
-      { code: "BSc MLS", name: "Bachelor of Medical Laboratory Sciences", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-microscope-line", summary: "Diagnostic science across chemistry, microbiology, immunology, genetics, haematology, and laboratory quality.", careers: ["Medical laboratory science", "Diagnostic laboratories", "Quality assurance", "Clinical research", "Specialty laboratory pathways"] },
-      { code: "BSc Medical Imaging", name: "Bachelor of Science in Medical Imaging", college: "Health Sciences", years: "4 years", credits: "128 CH", icon: "ri-scan-line", summary: "Imaging modalities, radiation safety, radiobiology, and AI-supported imaging environments.", careers: ["Radiography", "CT and MRI pathways", "Ultrasound pathways", "Radiation safety", "Imaging informatics"] },
-      { code: "BSc ANT", name: "Bachelor of Science in Anesthesia Technology", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-hospital-line", summary: "Perioperative safety, anaesthesia equipment, patient monitoring, emergency support, and simulation.", careers: ["Anaesthesia technology", "Operating theatre support", "Patient safety roles", "Perioperative services", "Clinical education"] },
-      { code: "BSc AST", name: "Bachelor of Science in Audiology and Speech Therapy", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-ear-line", summary: "Assessment and therapy for hearing, speech, and language disorders across the lifespan.", careers: ["Audiology practice", "Speech and language therapy", "Paediatric services", "Rehabilitation clinics", "Community health"] },
-      { code: "BSc EMS", name: "Bachelor of Science in Emergency Medical Services", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-first-aid-kit-line", summary: "Pre-hospital care, trauma management, advanced airway, cardiac life support, and disaster response.", careers: ["Paramedic practice", "Emergency services", "Disaster management", "Critical transport", "Simulation and training"] }
+      { code: "MD", name: "Doctor of Medicine", college: "Medicine", years: "6 years", credits: "229 CH", icon: "ri-heart-pulse-line", image: "assets/img/card1.png", summary: "Competency-based medical degree aligned to EmiratesMEDs and benchmarked to WFME expectations.", careers: ["Internship and UAE medical licensure pathways", "Residency training", "Clinical practice", "Academic medicine", "Clinical AI and health systems research"] },
+      { code: "BDS", name: "Bachelor of Dental Surgery", college: "Dentistry", years: "5 years", credits: "206 CH", icon: "ri-tooth-line", image: "assets/img/card2.png", summary: "Digital dentistry, preclinical simulation, and supervised patient care in a five-year dental programme.", careers: ["General dental practice", "Hospital dentistry", "Postgraduate specialization", "Community oral health", "Digital dentistry"] },
+      { code: "BSN", name: "Bachelor of Science in Nursing", college: "Nursing", years: "4 years", credits: "121 CH", icon: "ri-nurse-line", image: "assets/img/card3.png", summary: "Person-centred nursing programme with simulation from Year 1 and AI in Healthcare from Semester 1.", careers: ["Registered nurse roles", "Critical care and specialty pathways", "Community nursing", "Nursing informatics", "Quality improvement"] },
+      { code: "BSc Physiotherapy", name: "Bachelor of Science in Physiotherapy", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-run-line", image: "assets/img/card4.png", summary: "Rehabilitation science, movement analysis, therapeutic exercise, and AI-enabled clinical reasoning.", careers: ["Physiotherapy practice", "Rehabilitation services", "Sports and movement health", "Clinical education", "Research roles"] },
+      { code: "BSc MLS", name: "Bachelor of Medical Laboratory Sciences", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-microscope-line", image: "assets/img/card.png", summary: "Diagnostic science across chemistry, microbiology, immunology, genetics, haematology, and laboratory quality.", careers: ["Medical laboratory science", "Diagnostic laboratories", "Quality assurance", "Clinical research", "Specialty laboratory pathways"] },
+      { code: "BSc Medical Imaging", name: "Bachelor of Science in Medical Imaging", college: "Health Sciences", years: "4 years", credits: "128 CH", icon: "ri-scan-line", image: "assets/img/card5.png", summary: "Imaging modalities, radiation safety, radiobiology, and AI-supported imaging environments.", careers: ["Radiography", "CT and MRI pathways", "Ultrasound pathways", "Radiation safety", "Imaging informatics"] },
+      { code: "BSc ANT", name: "Bachelor of Science in Anesthesia Technology", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-hospital-line", image: "assets/img/card2.png", summary: "Perioperative safety, anaesthesia equipment, patient monitoring, emergency support, and simulation.", careers: ["Anaesthesia technology", "Operating theatre support", "Patient safety roles", "Perioperative services", "Clinical education"] },
+      { code: "BSc AST", name: "Bachelor of Science in Audiology and Speech Therapy", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-ear-line", image: "assets/img/card4.png", summary: "Assessment and therapy for hearing, speech, and language disorders across the lifespan.", careers: ["Audiology practice", "Speech and language therapy", "Paediatric services", "Rehabilitation clinics", "Community health"] },
+      { code: "BSc EMS", name: "Bachelor of Science in Emergency Medical Services", college: "Health Sciences", years: "4 years", credits: "127 CH", icon: "ri-first-aid-kit-line", image: "assets/img/card1.png", summary: "Pre-hospital care, trauma management, advanced airway, cardiac life support, and disaster response.", careers: ["Paramedic practice", "Emergency services", "Disaster management", "Critical transport", "Simulation and training"] }
     ];
 
     const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -1505,19 +1619,22 @@
       });
       grid.innerHTML = filtered.map((programme, index) => `
         <article class="program-card card reveal in" tabindex="0" role="button" data-index="${programmes.indexOf(programme)}" aria-label="Open ${programme.name}">
-          <div>
-            <div class="program-icon"><i class="${programme.icon}"></i></div>
-            <div class="program-code">${programme.code} - ${programme.college}</div>
-            <h3>${programme.name}</h3>
-            <p>${programme.summary}</p>
-          </div>
-          <div>
-            <div class="program-meta">
-              <span class="tag"><i class="ri-time-line"></i>${programme.years}</span>
-              <span class="tag"><i class="ri-book-open-line"></i>${programme.credits}</span>
-              <span class="tag"><i class="ri-calendar-line"></i>Sep 2026</span>
+          <img class="program-photo" src="${programme.image}" alt="${programme.name}">
+          <div class="program-content">
+            <div>
+              <div class="program-icon"><i class="${programme.icon}"></i></div>
+              <div class="program-code">${programme.code} - ${programme.college}</div>
+              <h3>${programme.name}</h3>
+              <p>${programme.summary}</p>
             </div>
-            <span class="learn">Learn more <i class="ri-arrow-right-line"></i></span>
+            <div>
+              <div class="program-meta">
+                <span class="tag"><i class="ri-time-line"></i>${programme.years}</span>
+                <span class="tag"><i class="ri-book-open-line"></i>${programme.credits}</span>
+                <span class="tag"><i class="ri-calendar-line"></i>Sep 2026</span>
+              </div>
+              <span class="learn">Learn more <i class="ri-arrow-right-line"></i></span>
+            </div>
           </div>
         </article>
       `).join("") || `<div class="card" style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--muted)">No programmes match your search.</div>`;
@@ -1528,6 +1645,7 @@
       if (!programme) return;
       $("#modalKicker").textContent = `${programme.code} - ${programme.college}`;
       $("#modalBody").innerHTML = `
+        <img src="${programme.image}" alt="${programme.name}" style="width:100%;height:260px;object-fit:cover;border-radius:22px;margin-bottom:1.2rem">
         <h2 id="modalTitle">${programme.name}</h2>
         <p>${programme.summary} The programme is delivered full-time on campus and is designed for the September 2026 founding cohort.</p>
         <div class="modal-facts">
